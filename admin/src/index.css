@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #090A0D;
+  --color-obsidian-surface: #101D35;
+  --color-obsidian-elevated: #162644;
+  --color-border-subtle: rgba(197, 164, 93, 0.22);
+  --color-pearl: #FFFFFF;
+  --color-zinc-muted: #9BA3B4;
+  --color-champagne: #C5A45D;
+
+  --font-serif: "Plus Jakarta Sans", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+}

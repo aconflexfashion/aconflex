@@ -1,0 +1,16 @@
+[Unit]
+Description=Maison Véron E-Commerce Backend API
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/fashion-store/backend
+Environment=NODE_ENV=production
+EnvironmentFile=/var/www/fashion-store/backend/.env
+ExecStart=/usr/bin/node dist/server.js
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
