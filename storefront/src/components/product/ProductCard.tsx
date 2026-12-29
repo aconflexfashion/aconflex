@@ -439,43 +439,52 @@ export function ProductCard({
             )}
           </div>
 
-          {/* Touch-friendly Wishlist + Quick View */}
+          {/* Touch-friendly Wishlist + Quick View (White BG + Blue Icon) */}
           <div className="absolute top-2.5 right-2.5 flex flex-col gap-1.5">
             <motion.button
               type="button"
+              whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.9 }}
-              transition={{ duration: 0.15, ease: LUXURY_EASE }}
+              transition={{ duration: 0.16, ease: LUXURY_EASE }}
               onClick={() => toggleWishlist(product.id)}
               aria-label={wishlisted ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
-              className="flex h-8 w-8 items-center justify-center bg-white/90 text-obsidian backdrop-blur-sm transition-colors duration-150 hover:bg-white"
+              className="flex h-8 w-8 items-center justify-center !bg-white !text-[#101D35] shadow-md transition-colors duration-200 hover:!bg-gold hover:!text-[#090A0D]"
             >
               <Heart
-                className={`h-4 w-4 stroke-[1.5] transition-colors ${
-                  wishlisted ? 'fill-navy text-navy' : 'text-obsidian'
+                className={`h-4 w-4 stroke-[1.75] transition-colors ${
+                  wishlisted ? 'fill-[#101D35] text-[#101D35]' : 'text-[#101D35]'
                 }`}
               />
             </motion.button>
 
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.9 }}
+              transition={{ duration: 0.16, ease: LUXURY_EASE }}
               onClick={handleOpenQuickView}
               aria-label={`Quick view ${product.name}`}
-              className="flex h-8 w-8 items-center justify-center bg-white/90 text-obsidian backdrop-blur-sm transition-all duration-150 lg:opacity-0 lg:group-hover:opacity-100 hover:bg-white"
+              className="flex h-8 w-8 items-center justify-center !bg-white !text-[#101D35] shadow-md transition-all duration-200 lg:opacity-0 lg:group-hover:opacity-100 hover:!bg-gold hover:!text-[#090A0D]"
             >
-              <Eye className="h-4 w-4 stroke-[1.5]" />
-            </button>
+              <Eye className="h-4 w-4 stroke-[1.75]" />
+            </motion.button>
           </div>
 
           {/* Quick Add */}
           {showQuickAdd && (
-            <div className="absolute inset-x-2.5 bottom-2.5 transition-opacity duration-200 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-within:opacity-100">
+            <div className="absolute inset-x-2.5 bottom-2.5 transition-all duration-200 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-within:opacity-100">
               {!inStock ? (
-                <div className="bg-white/95 py-1.5 text-center text-[10px] tracking-[0.16em] text-espresso uppercase">
+                <div className="!bg-white/95 py-1.5 text-center text-[10px] tracking-[0.16em] !text-[#101D35] uppercase">
                   Sold Out
                 </div>
               ) : quickSizeOpen ? (
-                <div className="glass-panel-light p-2">
-                  <p className="mb-1.5 text-center text-[9px] tracking-[0.16em] text-espresso uppercase">
+                <motion.div
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.18, ease: LUXURY_EASE }}
+                  className="!bg-white/95 p-2 shadow-lg backdrop-blur-md"
+                >
+                  <p className="mb-1.5 text-center text-[9px] font-semibold tracking-[0.16em] !text-[#101D35] uppercase">
                     Select Size
                   </p>
                   <div className="flex flex-wrap justify-center gap-1">
@@ -487,22 +496,24 @@ export function ProductCard({
                           addItem(product, variant, 1);
                           setQuickSizeOpen(false);
                         }}
-                        className="border border-stone px-2 py-1 text-[10px] text-obsidian transition-colors hover:border-navy hover:bg-navy hover:text-white"
+                        className="border border-stone/60 px-2 py-1 text-[10px] font-medium !text-[#101D35] transition-colors hover:border-[#101D35] hover:!bg-[#101D35] hover:!text-white"
                       >
                         {variant.size}
                       </button>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               ) : (
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.98 }}
                   onClick={() => setQuickSizeOpen(true)}
-                  className="flex w-full items-center justify-center gap-1.5 bg-white/95 py-2 text-[10px] font-medium tracking-[0.16em] text-obsidian uppercase backdrop-blur-sm transition-colors duration-150 hover:bg-navy hover:text-white"
+                  className="flex w-full items-center justify-center gap-1.5 !bg-white/95 py-2 text-[10px] font-semibold tracking-[0.16em] !text-[#101D35] uppercase shadow-md transition-colors duration-200 hover:!bg-[#101D35] hover:!text-white"
                 >
                   <Plus className="h-3 w-3" />
                   Quick Add
-                </button>
+                </motion.button>
               )}
             </div>
           )}

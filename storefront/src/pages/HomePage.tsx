@@ -389,31 +389,30 @@ export default function HomePage() {
             <p className="text-xs text-espresso">Verified orders across Lahore, Karachi &amp; Islamabad</p>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-3">
             {CLIENT_REVIEWS.map((rev) => (
-              <div
-                key={rev.id}
-                className="flex flex-col justify-between border border-stone bg-white p-7 transition-shadow duration-300 hover:shadow-md"
-              >
-                <div>
-                  <div className="flex items-center gap-1 text-gold">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-gold" />
-                    ))}
+              <StaggerItem key={rev.id}>
+                <div className="flex h-full flex-col justify-between border border-stone bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gold/55 hover:shadow-[0_14px_32px_-12px_rgba(197,164,93,0.28)]">
+                  <div>
+                    <div className="flex items-center gap-1 text-gold">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} className="h-3.5 w-3.5 fill-gold" />
+                      ))}
+                    </div>
+                    <p className="mt-5 font-[family-name:var(--font-editorial)] text-lg leading-relaxed italic text-obsidian">
+                      “{rev.quote}”
+                    </p>
                   </div>
-                  <p className="mt-5 font-[family-name:var(--font-editorial)] text-lg leading-relaxed italic text-obsidian">
-                    “{rev.quote}”
-                  </p>
+                  <div className="mt-6 border-t border-stone pt-4">
+                    <p className="text-xs font-semibold tracking-wide text-obsidian">{rev.name}</p>
+                    <p className="mt-0.5 text-[10px] tracking-[0.14em] text-espresso uppercase">
+                      {rev.city} · {rev.item}
+                    </p>
+                  </div>
                 </div>
-                <div className="mt-6 border-t border-stone pt-4">
-                  <p className="text-xs font-semibold tracking-wide text-obsidian">{rev.name}</p>
-                  <p className="mt-0.5 text-[10px] tracking-[0.14em] text-espresso uppercase">
-                    {rev.city} · {rev.item}
-                  </p>
-                </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
         </div>
       </RevealSection>
 

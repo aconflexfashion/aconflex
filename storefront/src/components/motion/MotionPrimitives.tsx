@@ -36,10 +36,10 @@ export function RevealSection({
 }: RevealSectionProps) {
   return (
     <motion.section
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 22 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.38, delay, ease: LUXURY_EASE }}
+      transition={{ duration: 0.48, delay, ease: LUXURY_EASE }}
       style={{ willChange: 'transform, opacity' }}
       className={className}
       {...props}
