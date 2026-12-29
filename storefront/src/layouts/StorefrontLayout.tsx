@@ -24,7 +24,7 @@ export function StorefrontLayout() {
   const [offerDismissed, setOfferDismissed] = useState(false);
   const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
   const [offerText, setOfferText] = useState(
-    'COMPLIMENTARY DELIVERY OVER PKR 25,000 · EXPLORE SEASONAL OFFERS'
+    'NEW YEAR LAUNCH 2026 · COMPLIMENTARY DELIVERY OVER PKR 25,000'
   );
   const [offerUrl, setOfferUrl] = useState('/shop?sale=true');
   const [footerDesc, setFooterDesc] = useState(
@@ -73,6 +73,11 @@ export function StorefrontLayout() {
     storeApi.getBootstrap().then((data) => {
       if (data?.settings?.whatsappNumber) {
         setWhatsappNumber(data.settings.whatsappNumber);
+      }
+      const announcementBanner = data?.promoBanners?.find((b) => b.placement === 'ANNOUNCEMENT_BAR');
+      if (announcementBanner && announcementBanner.title.trim()) {
+        setOfferText(announcementBanner.title);
+        if (announcementBanner.ctaUrl) setOfferUrl(announcementBanner.ctaUrl);
       }
       const headerCms = data?.cmsPages?.find((p) => p.slug === 'header');
       if (headerCms) {

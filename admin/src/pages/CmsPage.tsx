@@ -44,7 +44,7 @@ export default function CmsPage() {
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
 
   // A. Homepage Hero & Banners + Sections
-  const [bannerPlacement, setBannerPlacement] = useState<'HOME_HERO' | 'HOME_EDITORIAL' | 'COLLECTION_TOP'>('HOME_HERO');
+  const [bannerPlacement, setBannerPlacement] = useState<'HOME_HERO' | 'HOME_EDITORIAL' | 'COLLECTION_TOP' | 'ANNOUNCEMENT_BAR'>('HOME_HERO');
   const [bannerGender, setBannerGender] = useState<'ALL' | 'MEN' | 'WOMEN'>('ALL');
   const [bannerEyebrow, setBannerEyebrow] = useState('');
   const [bannerTitle, setBannerTitle] = useState('');
@@ -476,9 +476,10 @@ export default function CmsPage() {
               onChange={(e) => setBannerPlacement(e.target.value as typeof bannerPlacement)}
               className="rounded border border-border-subtle bg-charcoal px-3 py-2 text-pearl"
             >
-              <option value="HOME_HERO">Homepage Hero Slide</option>
-              <option value="HOME_EDITORIAL">Editorial Promotional Banner</option>
+              <option value="HOME_HERO">Homepage Hero Image</option>
+              <option value="HOME_EDITORIAL">Homepage Promotional Banner</option>
               <option value="COLLECTION_TOP">Collection Top Banner</option>
+              <option value="ANNOUNCEMENT_BAR">Top Announcement Bar</option>
             </select>
             <select
               value={bannerGender}

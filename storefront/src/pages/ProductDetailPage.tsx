@@ -1,4 +1,4 @@
-import { Camera, Heart, Minus, Plus, Ruler, ShieldCheck, Star, Truck, X, ZoomIn } from 'lucide-react';
+import { Camera, Check, ChevronDown, Heart, Minus, Plus, Ruler, Share2, ShieldCheck, Star, Truck, X, ZoomIn } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -78,6 +78,9 @@ export default function ProductDetailPage() {
   const [selectedColor, setSelectedColor] = useState('');
   const [selectedSize, setSelectedSize] = useState('');
   const [quantity, setQuantity] = useState(1);
+  const [addedFeedback, setAddedFeedback] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [openAccordion, setOpenAccordion] = useState<'material' | 'care' | 'shipping' | null>('material');
 
   const [localReviews, setLocalReviews] = useState<ProductReview[]>([]);
   const [reviewRating, setReviewRating] = useState(5);
@@ -275,8 +278,8 @@ export default function ProductDetailPage() {
           )}
         </div>
 
-        {/* Product Info */}
-        <div className="lg:col-span-5">
+        {/* Product Info (Sticky on Desktop) */}
+        <div className="lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
           <p className="text-[11px] font-medium tracking-[0.2em] text-navy uppercase">
             {product.gender} · {product.categoryName} · SKU {selectedVariant?.sku ?? product.skuPrefix}
           </p>
@@ -436,15 +439,33 @@ export default function ProductDetailPage() {
             >
               <Heart className={`h-4 w-4 ${wishlisted ? 'fill-obsidian' : ''}`} />
             </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                navigator.clipboard?.writeText(window.location.href);
+                setCopiedLink(true);
+                window.setTimeout(() => setCopiedLink(false), 1800);
+              }}
+              aria-label="Share product link"
+              className="flex h-11 items-center gap-1.5 border border-stone px-3.5 text-[10px] font-medium tracking-[0.16em] text-obsidian uppercase hover:border-obsidian"
+            >
+              {copiedLink ? <Check className="h-3.5 w-3.5 text-gold" /> : <Share2 className="h-3.5 w-3.5" />}
+              {copiedLink ? 'Copied' : 'Share'}
+            </button>
           </div>
 
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <LuxuryButton
-              onClick={handleAddToCart}
+              onClick={() => {
+                handleAddToCart();
+                setAddedFeedback(true);
+                window.setTimeout(() => setAddedFeedback(false), 1400);
+              }}
               disabled={!inStock || !selectedVariant}
               className="w-full"
             >
-              {inStock ? 'Add to Bag' : 'Out of Stock'}
+              {!inStock ? 'Out of Stock' : addedFeedback ? 'Added to Bag ✓' : 'Add to Bag'}
             </LuxuryButton>
             <LuxuryButton
               variant="outline"
@@ -456,29 +477,61 @@ export default function ProductDetailPage() {
             </LuxuryButton>
           </div>
 
-          {/* Details & Policies */}
+          {/* Interactive Details & Policies Accordions */}
           <div className="mt-8 divide-y divide-stone border-y border-stone text-xs">
-            <div className="py-4">
-              <p className="font-medium tracking-[0.14em] text-obsidian uppercase">
-                Material, Fit &amp; Provenance
-              </p>
-              <p className="mt-1.5 text-espresso">
-                {product.fabricDetails}
-                {product.fitType ? ` · ${product.fitType}` : ''}
-                {product.countryOfOrigin ? ` · ${product.countryOfOrigin}` : ''}
-              </p>
+            <div>
+              <button
+                type="button"
+                onClick={() => setOpenAccordion(openAccordion === 'material' ? null : 'material')}
+                className="flex w-full items-center justify-between py-4 text-left font-medium tracking-[0.14em] text-obsidian uppercase"
+              >
+                <span>Material, Fit &amp; Provenance</span>
+                <ChevronDown className={`h-4 w-4 transition-transform ${openAccordion === 'material' ? 'rotate-180' : ''}`} />
+              </button>
+              {openAccordion === 'material' && (
+                <p className="pb-4 text-espresso">
+                  {product.fabricDetails}
+                  {product.fitType ? ` · ${product.fitType}` : ''}
+                  {product.countryOfOrigin ? ` · ${product.countryOfOrigin}` : ''}
+                </p>
+              )}
             </div>
-            <div className="py-4">
-              <p className="font-medium tracking-[0.14em] text-obsidian uppercase">Garment Care</p>
-              <p className="mt-1.5 text-espresso">{product.careInstructions}</p>
+
+            <div>
+              <button
+                type="button"
+                onClick={() => setOpenAccordion(openAccordion === 'care' ? null : 'care')}
+                className="flex w-full items-center justify-between py-4 text-left font-medium tracking-[0.14em] text-obsidian uppercase"
+              >
+                <span>Garment Care</span>
+                <ChevronDown className={`h-4 w-4 transition-transform ${openAccordion === 'care' ? 'rotate-180' : ''}`} />
+              </button>
+              {openAccordion === 'care' && (
+                <p className="pb-4 text-espresso">{product.careInstructions}</p>
+              )}
             </div>
-            <div className="flex items-start gap-3 py-4 text-espresso">
-              <Truck className="mt-0.5 h-4 w-4 shrink-0 text-bronze" />
-              <span>Complimentary express shipping on orders over $600. Dispatched within 24 hours.</span>
-            </div>
-            <div className="flex items-start gap-3 py-4 text-espresso">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-bronze" />
-              <span>30-day complimentary returns and size exchanges in unworn condition.</span>
+
+            <div>
+              <button
+                type="button"
+                onClick={() => setOpenAccordion(openAccordion === 'shipping' ? null : 'shipping')}
+                className="flex w-full items-center justify-between py-4 text-left font-medium tracking-[0.14em] text-obsidian uppercase"
+              >
+                <span>Delivery &amp; 14-Day Exchange</span>
+                <ChevronDown className={`h-4 w-4 transition-transform ${openAccordion === 'shipping' ? 'rotate-180' : ''}`} />
+              </button>
+              {openAccordion === 'shipping' && (
+                <div className="space-y-2.5 pb-4 text-espresso">
+                  <div className="flex items-start gap-2.5">
+                    <Truck className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                    <span>Complimentary express shipping across Pakistan on orders over PKR 25,000. Dispatched within 24 hours.</span>
+                  </div>
+                  <div className="flex items-start gap-2.5">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+                    <span>14-day complimentary returns and size exchanges in unworn condition.</span>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
-import { Eye, Heart, Plus } from 'lucide-react';
+import { Check, Eye, Flame, Heart, Minus, Plus, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
@@ -16,38 +16,62 @@ interface ProductCardProps {
   product: StoreProduct;
   showQuickAdd?: boolean;
   layout?: 'grid' | 'list';
+  contextSticker?: 'BEST SELLER' | 'TRENDING' | 'NEW YEAR';
 }
 
 export function ProductCard({
   product,
   showQuickAdd = true,
   layout = 'grid',
+  contextSticker,
 }: ProductCardProps) {
   const { addItem } = useCart();
   const { isWishlisted, toggleWishlist } = useWishlist();
   const [quickSizeOpen, setQuickSizeOpen] = useState(false);
   const [quickViewOpen, setQuickViewOpen] = useState(false);
+  const [quickImgIdx, setQuickImgIdx] = useState(0);
+  const [quickQty, setQuickQty] = useState(1);
+  const [quickAdded, setQuickAdded] = useState(false);
 
   const wishlisted = isWishlisted(product.id);
   const inStock = isProductInStock(product);
   const effectivePrice = getEffectivePriceCents(product);
   const hasSale = product.salePriceCents != null && product.salePriceCents < product.priceCents;
 
-  const uniqueColors = Array.from(
-    new Map(product.variants.map((v) => [v.colorName, v.colorHex])).entries()
+  const uniqueColors = useMemo(
+    () => Array.from(new Map(product.variants.map((v) => [v.colorName, v.colorHex])).entries()),
+    [product.variants]
+  );
+  const uniqueSizes = useMemo(
+    () => Array.from(new Set(product.variants.map((v) => v.size))),
+    [product.variants]
   );
 
   const inStockVariants = product.variants.filter((v) => v.stockQuantity > 0);
-  const [selectedVariantId, setSelectedVariantId] = useState(inStockVariants[0]?.id ?? '');
+  const firstAvail = inStockVariants[0] ?? product.variants[0];
+  const [selectedColor, setSelectedColor] = useState(firstAvail?.colorName ?? '');
+  const [selectedSize, setSelectedSize] = useState(firstAvail?.size ?? '');
 
   const selectedQuickVariant =
-    product.variants.find((v) => v.id === selectedVariantId) ?? inStockVariants[0];
+    product.variants.find((v) => v.colorName === selectedColor && v.size === selectedSize) ??
+    inStockVariants[0];
+
+  const handleOpenQuickView = () => {
+    setQuickImgIdx(0);
+    setQuickQty(1);
+    setQuickAdded(false);
+    if (firstAvail) {
+      setSelectedColor(firstAvail.colorName);
+      setSelectedSize(firstAvail.size);
+    }
+    setQuickViewOpen(true);
+  };
 
   const quickViewModal = createPortal(
     <AnimatePresence>
       {quickViewOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5"
           role="dialog"
           aria-modal="true"
           aria-label={`Quick view ${product.name}`}
@@ -57,43 +81,76 @@ export function ProductCard({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setQuickViewOpen(false)}
-            className="fixed inset-0 bg-obsidian/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-obsidian/65 backdrop-blur-xs"
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 10 }}
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 10 }}
-            transition={{ duration: 0.22, ease: LUXURY_EASE }}
-            className="relative z-10 grid w-full max-w-2xl gap-6 border border-stone bg-white p-6 shadow-2xl sm:grid-cols-12"
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.24, ease: LUXURY_EASE }}
+            className="relative z-10 grid max-h-[92vh] w-full max-w-3xl gap-6 overflow-y-auto border border-stone bg-white p-5 shadow-2xl sm:grid-cols-12 sm:p-7"
           >
             <button
               type="button"
               onClick={() => setQuickViewOpen(false)}
               aria-label="Close quick view"
-              className="absolute top-4 right-4 text-espresso hover:text-obsidian"
+              className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center border border-stone bg-white text-espresso transition-colors hover:border-obsidian hover:text-obsidian"
             >
               <XIcon />
             </button>
 
-            <div className="aspect-[3/4] overflow-hidden bg-alabaster sm:col-span-5">
-              <EditorialImage
-                src={product.images[0]}
-                alt={product.name}
-                className="h-full w-full object-cover"
-              />
+            {/* Left: Multi-Image Preview Gallery */}
+            <div className="sm:col-span-5">
+              <div className="relative aspect-[3/4] overflow-hidden bg-alabaster">
+                <EditorialImage
+                  src={product.images[quickImgIdx] ?? product.images[0]}
+                  alt={product.name}
+                  className="h-full w-full object-cover transition-all duration-300"
+                />
+                {hasSale && (
+                  <span className="absolute top-2.5 left-2.5 bg-gold px-2.5 py-1 text-[9px] font-semibold tracking-[0.16em] text-obsidian uppercase">
+                    Sale
+                  </span>
+                )}
+              </div>
+
+              {product.images.length > 1 && (
+                <div className="mt-2.5 grid grid-cols-4 gap-2">
+                  {product.images.slice(0, 4).map((img, idx) => (
+                    <button
+                      key={img + idx}
+                      type="button"
+                      onClick={() => setQuickImgIdx(idx)}
+                      className={`aspect-[3/4] overflow-hidden border transition-opacity ${
+                        quickImgIdx === idx
+                          ? 'border-navy opacity-100'
+                          : 'border-stone opacity-65 hover:opacity-100'
+                      }`}
+                    >
+                      <EditorialImage
+                        src={img}
+                        alt={`${product.name} view ${idx + 1}`}
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
+            {/* Right: Advanced Preview Controls */}
             <div className="flex flex-col justify-between sm:col-span-7">
               <div>
-                <p className="text-[10px] font-medium tracking-[0.2em] text-gold uppercase">
+                <p className="text-[10px] font-medium tracking-[0.22em] text-gold uppercase">
                   {product.gender} · {product.categoryName}
                 </p>
-                <h3 className="mt-1 font-display text-2xl font-light text-obsidian">
+                <h3 className="mt-1.5 font-display text-2xl font-light text-obsidian">
                   {product.name}
                 </h3>
-                <div className="mt-2 flex items-baseline gap-2.5">
-                  <span className="text-sm font-medium text-obsidian">
+
+                <div className="mt-2.5 flex items-baseline gap-2.5">
+                  <span className="text-base font-semibold text-obsidian">
                     {formatPKR(effectivePrice)}
                   </span>
                   {hasSale && (
@@ -102,51 +159,165 @@ export function ProductCard({
                     </span>
                   )}
                 </div>
+
                 <p className="mt-3 text-xs leading-relaxed text-espresso">
                   {product.description}
                 </p>
 
-                {inStockVariants.length > 0 && (
+                {/* Color Swatches */}
+                {uniqueColors.length > 0 && (
                   <div className="mt-5">
-                    <p className="text-[10px] tracking-[0.16em] text-obsidian uppercase">
-                      Select Variant
+                    <p className="text-[10px] tracking-[0.18em] text-obsidian uppercase">
+                      Color: <span className="text-espresso">{selectedColor}</span>
                     </p>
-                    <div className="mt-2 flex flex-wrap gap-1.5">
-                      {inStockVariants.map((variant) => (
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {uniqueColors.map(([name, hex]) => (
                         <button
-                          key={variant.id}
+                          key={name}
                           type="button"
-                          onClick={() => setSelectedVariantId(variant.id)}
-                          className={`border px-2.5 py-1 text-xs ${
-                            selectedQuickVariant?.id === variant.id
-                              ? 'border-navy bg-navy text-white'
-                              : 'border-stone text-obsidian hover:border-navy'
+                          onClick={() => setSelectedColor(name)}
+                          aria-label={`Select color ${name}`}
+                          className={`h-6 w-6 rounded-full border-2 transition-transform ${
+                            selectedColor === name
+                              ? 'scale-110 border-navy ring-1 ring-navy ring-offset-2'
+                              : 'border-stone hover:scale-105'
                           }`}
-                        >
-                          {variant.colorName} · {variant.size}
-                        </button>
+                          style={{ backgroundColor: hex }}
+                        />
                       ))}
                     </div>
                   </div>
                 )}
+
+                {/* Size Selector */}
+                {uniqueSizes.length > 0 && (
+                  <div className="mt-4">
+                    <div className="flex items-center justify-between">
+                      <p className="text-[10px] tracking-[0.18em] text-obsidian uppercase">
+                        Size: <span className="text-espresso">{selectedSize}</span>
+                      </p>
+                      {selectedQuickVariant && (
+                        <span
+                          className={`text-[10px] font-medium ${
+                            selectedQuickVariant.stockQuantity <= 0
+                              ? 'text-red-600'
+                              : selectedQuickVariant.stockQuantity <= 5
+                                ? 'text-gold'
+                                : 'text-espresso'
+                          }`}
+                        >
+                          {selectedQuickVariant.stockQuantity <= 0
+                            ? 'Out of stock'
+                            : selectedQuickVariant.stockQuantity <= 5
+                              ? `Only ${selectedQuickVariant.stockQuantity} left`
+                              : 'In stock'}
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {uniqueSizes.map((sz) => {
+                        const v = product.variants.find(
+                          (item) => item.colorName === selectedColor && item.size === sz
+                        );
+                        const avail = (v?.stockQuantity ?? 0) > 0;
+                        return (
+                          <button
+                            key={sz}
+                            type="button"
+                            disabled={!v}
+                            onClick={() => setSelectedSize(sz)}
+                            className={`min-w-[44px] border px-3 py-1.5 text-xs transition-colors ${
+                              selectedSize === sz
+                                ? 'border-navy bg-navy text-white'
+                                : avail
+                                  ? 'border-stone text-obsidian hover:border-navy'
+                                  : 'border-stone/50 text-espresso/40 line-through'
+                            }`}
+                          >
+                            {sz}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Quantity + Wishlist */}
+                <div className="mt-5 flex items-center gap-3">
+                  <div className="inline-flex items-center border border-stone">
+                    <button
+                      type="button"
+                      onClick={() => setQuickQty((q) => Math.max(1, q - 1))}
+                      aria-label="Decrease quantity"
+                      className="flex h-9 w-9 items-center justify-center text-obsidian hover:bg-alabaster"
+                    >
+                      <Minus className="h-3.5 w-3.5" />
+                    </button>
+                    <span className="w-8 text-center text-xs font-medium text-obsidian">
+                      {quickQty}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setQuickQty((q) =>
+                          Math.min(selectedQuickVariant?.stockQuantity || 10, q + 1)
+                        )
+                      }
+                      aria-label="Increase quantity"
+                      className="flex h-9 w-9 items-center justify-center text-obsidian hover:bg-alabaster"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(product.id)}
+                    className="inline-flex h-9 items-center gap-1.5 border border-stone px-3 text-[10px] font-medium tracking-[0.14em] text-obsidian uppercase transition-colors hover:border-navy"
+                  >
+                    <Heart className={`h-3.5 w-3.5 ${wishlisted ? 'fill-navy text-navy' : ''}`} />
+                    {wishlisted ? 'Saved' : 'Save'}
+                  </button>
+                </div>
               </div>
 
-              <div className="mt-6 grid grid-cols-2 gap-3">
-                <LuxuryButton
-                  disabled={!selectedQuickVariant}
-                  onClick={() => {
-                    if (!selectedQuickVariant) return;
-                    addItem(product, selectedQuickVariant, 1);
-                    setQuickViewOpen(false);
-                  }}
-                >
-                  Add to Bag
-                </LuxuryButton>
-                <Link to={`/product/${product.slug}`} onClick={() => setQuickViewOpen(false)}>
-                  <LuxuryButton variant="outline" className="w-full">
-                    Full Details
+              <div className="mt-6 space-y-3 border-t border-stone pt-4">
+                <div className="grid grid-cols-2 gap-3">
+                  <LuxuryButton
+                    disabled={!selectedQuickVariant || selectedQuickVariant.stockQuantity <= 0}
+                    onClick={() => {
+                      if (!selectedQuickVariant || selectedQuickVariant.stockQuantity <= 0) return;
+                      addItem(product, selectedQuickVariant, quickQty);
+                      setQuickAdded(true);
+                      window.setTimeout(() => {
+                        setQuickAdded(false);
+                        setQuickViewOpen(false);
+                      }, 750);
+                    }}
+                  >
+                    {quickAdded ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        <Check className="h-3.5 w-3.5" /> Added
+                      </span>
+                    ) : (
+                      'Add to Bag'
+                    )}
                   </LuxuryButton>
-                </Link>
+                  <Link to={`/product/${product.slug}`} onClick={() => setQuickViewOpen(false)}>
+                    <LuxuryButton variant="outline" className="w-full">
+                      Full Details
+                    </LuxuryButton>
+                  </Link>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] text-espresso">
+                  <span className="inline-flex items-center gap-1">
+                    <Truck className="h-3 w-3 text-gold" /> Free Delivery &gt; PKR 25k
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <ShieldCheck className="h-3 w-3 text-gold" /> 14-Day Exchange
+                  </span>
+                </div>
               </div>
             </div>
           </motion.div>
@@ -197,7 +368,7 @@ export function ProductCard({
               </div>
 
               <div className="flex items-center gap-2">
-                <LuxuryButton variant="outline" onClick={() => setQuickViewOpen(true)}>
+                <LuxuryButton variant="outline" onClick={handleOpenQuickView}>
                   Quick View
                 </LuxuryButton>
                 <button
@@ -216,6 +387,10 @@ export function ProductCard({
       </>
     );
   }
+
+  const showBestSeller =
+    contextSticker === 'BEST SELLER' || product.badges.includes('BEST_SELLER');
+  const showTrending = contextSticker === 'TRENDING';
 
   return (
     <>
@@ -238,21 +413,28 @@ export function ProductCard({
             )}
           </Link>
 
-          {/* Badges */}
-          <div className="pointer-events-none absolute top-2.5 left-2.5 flex flex-col gap-1">
+          {/* Stickers / Luxury Badges */}
+          <div className="pointer-events-none absolute top-2.5 left-2.5 flex flex-col items-start gap-1">
+            {showTrending && (
+              <span className="inline-flex items-center gap-1 bg-navy px-2.5 py-0.5 text-[9px] font-semibold tracking-[0.16em] text-gold uppercase shadow-xs">
+                <Flame className="h-2.5 w-2.5" />
+                Trending
+              </span>
+            )}
+            {showBestSeller && (
+              <span className="inline-flex items-center gap-1 bg-obsidian px-2.5 py-0.5 text-[9px] font-semibold tracking-[0.16em] text-gold uppercase shadow-xs">
+                <Sparkles className="h-2.5 w-2.5" />
+                Best Seller
+              </span>
+            )}
             {product.badges.includes('NEW') && (
-              <span className="bg-obsidian px-2 py-0.5 text-[9px] font-medium tracking-[0.16em] text-white uppercase">
+              <span className="bg-white/95 px-2 py-0.5 text-[9px] font-semibold tracking-[0.16em] text-obsidian uppercase">
                 New
               </span>
             )}
             {product.badges.includes('SALE') && (
               <span className="bg-gold px-2 py-0.5 text-[9px] font-semibold tracking-[0.16em] text-obsidian uppercase">
                 Sale
-              </span>
-            )}
-            {product.badges.includes('BEST_SELLER') && (
-              <span className="bg-white/95 px-2 py-0.5 text-[9px] font-medium tracking-[0.14em] text-obsidian uppercase">
-                Bestseller
               </span>
             )}
           </div>
@@ -276,7 +458,7 @@ export function ProductCard({
 
             <button
               type="button"
-              onClick={() => setQuickViewOpen(true)}
+              onClick={handleOpenQuickView}
               aria-label={`Quick view ${product.name}`}
               className="flex h-8 w-8 items-center justify-center bg-white/90 text-obsidian backdrop-blur-sm transition-all duration-150 lg:opacity-0 lg:group-hover:opacity-100 hover:bg-white"
             >

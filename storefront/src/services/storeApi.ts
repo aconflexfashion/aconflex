@@ -31,8 +31,22 @@ export interface StoreCmsPageDto {
   ogImageUrl?: string | null;
 }
 
+export interface StorePromoBanner {
+  id: string;
+  placement: 'HOME_HERO' | 'HOME_EDITORIAL' | 'COLLECTION_TOP' | 'ANNOUNCEMENT_BAR';
+  gender: ProductGender | 'ALL';
+  eyebrow?: string | null;
+  title: string;
+  subtitle?: string | null;
+  ctaLabel?: string | null;
+  ctaUrl?: string | null;
+  imageUrl: string;
+  mobileImageUrl?: string | null;
+}
+
 export interface BootstrapPayload {
   heroSlides: HeroSlideItem[];
+  promoBanners: StorePromoBanner[];
   categories: StoreCategory[];
   collections: StoreCollection[];
   cmsPages: StoreCmsPageDto[];
@@ -78,6 +92,7 @@ export const storeApi = {
           imageUrl: string;
           mobileImageUrl?: string | null;
         }[];
+        promoBanners?: StorePromoBanner[];
         categories: {
           id: string;
           slug: string;
@@ -113,6 +128,7 @@ export const storeApi = {
           mobileImageUrl: s.mobileImageUrl,
           alt: s.title,
         })),
+        promoBanners: json.data.promoBanners ?? [],
         categories: json.data.categories.map((c) => ({
           id: c.id,
           slug: c.slug,
