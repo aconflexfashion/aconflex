@@ -9,6 +9,7 @@ import { getEffectivePriceCents, isProductInStock } from '../../services/catalog
 import type { StoreProduct } from '../../types/storefront';
 import { formatPKR } from '../../utils/currency';
 import { LUXURY_EASE } from '../motion/MotionPrimitives';
+import { Tilt3D } from '../motion/Tilt3D';
 import { EditorialImage } from '../ui/EditorialImage';
 import { LuxuryButton } from '../ui/LuxuryButton';
 
@@ -395,13 +396,14 @@ export function ProductCard({
   return (
     <>
       <article className="group flex flex-col">
-        <div className="relative aspect-[3/4] w-full overflow-hidden bg-alabaster">
+        <Tilt3D maxTilt={10} scaleOnHover={1.025} glare className="w-full">
+          <div className="relative aspect-[3/4] w-full overflow-hidden border border-gold/20 bg-alabaster shadow-[0_18px_40px_-18px_rgba(0,0,0,0.65)] transition-colors duration-300 group-hover:border-gold/55">
           <Link to={`/product/${product.slug}`} className="block h-full w-full">
             <EditorialImage
               src={product.images[0]}
               alt={product.name}
               fallbackLabel={product.categoryName}
-              className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              className="h-full w-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
             />
             {product.images[1] && (
               <EditorialImage
@@ -413,8 +415,11 @@ export function ProductCard({
             )}
           </Link>
 
-          {/* Stickers / Luxury Badges */}
-          <div className="pointer-events-none absolute top-2.5 left-2.5 flex flex-col items-start gap-1">
+          {/* Stickers / Luxury Badges (3D elevated) */}
+          <div
+            style={{ transform: 'translateZ(26px)' }}
+            className="pointer-events-none absolute top-2.5 left-2.5 z-30 flex flex-col items-start gap-1"
+          >
             {showTrending && (
               <span className="inline-flex items-center gap-1 bg-navy px-2.5 py-0.5 text-[9px] font-semibold tracking-[0.16em] text-gold uppercase shadow-xs">
                 <Flame className="h-2.5 w-2.5" />
@@ -439,8 +444,11 @@ export function ProductCard({
             )}
           </div>
 
-          {/* Touch-friendly Wishlist + Quick View (White BG + Blue Icon) */}
-          <div className="absolute top-2.5 right-2.5 flex flex-col gap-1.5">
+          {/* Touch-friendly Wishlist + Quick View (White BG + Blue Icon, 3D elevated) */}
+          <div
+            style={{ transform: 'translateZ(28px)' }}
+            className="absolute top-2.5 right-2.5 z-30 flex flex-col gap-1.5"
+          >
             <motion.button
               type="button"
               whileHover={{ scale: 1.08 }}
@@ -470,9 +478,12 @@ export function ProductCard({
             </motion.button>
           </div>
 
-          {/* Quick Add */}
+          {/* Quick Add (3D elevated) */}
           {showQuickAdd && (
-            <div className="absolute inset-x-2.5 bottom-2.5 transition-all duration-200 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-within:opacity-100">
+            <div
+              style={{ transform: 'translateZ(26px)' }}
+              className="absolute inset-x-2.5 bottom-2.5 z-30 transition-all duration-200 lg:opacity-0 lg:group-hover:opacity-100 lg:focus-within:opacity-100"
+            >
               {!inStock ? (
                 <div className="!bg-white/95 py-1.5 text-center text-[10px] tracking-[0.16em] !text-[#101D35] uppercase">
                   Sold Out
@@ -517,7 +528,8 @@ export function ProductCard({
               )}
             </div>
           )}
-        </div>
+          </div>
+        </Tilt3D>
 
         <div className="mt-3 flex items-start justify-between gap-2">
           <div className="min-w-0">

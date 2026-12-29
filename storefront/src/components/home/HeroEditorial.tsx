@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CINEMATIC_EASE, LUXURY_EASE, SplitTextReveal } from '../motion/MotionPrimitives';
+import { Tilt3D } from '../motion/Tilt3D';
 import { EditorialImage } from '../ui/EditorialImage';
 import type { HeroSlideItem } from './HeroSlider';
 
@@ -15,11 +16,9 @@ const DEFAULT_HERO = {
   headline: 'ELEVATE YOUR STYLE.',
   description:
     'Contemporary silhouettes tailored in virgin wool, double-faced cashmere, and mulberry silk.',
-  desktopImage:
-    'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=85',
-  mobileImage:
-    'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&h=750&q=85',
-  alt: 'ACONFLEX New Year 2026 Midnight Luxury fashion editorial campaign',
+  desktopImage: '/hero-3d-editorial.jpg',
+  mobileImage: '/hero-3d-editorial.jpg',
+  alt: 'ACONFLEX New Year 2026 3D Midnight Luxury fashion editorial campaign',
 };
 
 function useCountUp(target: number, durationMs = 1300) {
@@ -125,81 +124,87 @@ export function HeroEditorial({ cmsSlide }: HeroEditorialProps) {
               </Link>
             </motion.div>
 
-            {/* Animated 500+ Trusted Customers Box */}
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.58, ease: LUXURY_EASE }}
-              whileHover={prefersReducedMotion ? undefined : { y: -2 }}
-              className="mt-6 grid max-w-md grid-cols-3 divide-x divide-white/15 border border-gold/30 bg-white/[0.04] p-3.5 backdrop-blur-md transition-colors duration-300 hover:border-gold/60"
-            >
-              <div className="pr-3">
-                <div className="flex items-center gap-1.5 text-gold">
-                  <Users className="h-3.5 w-3.5" />
-                  <span className="font-display text-lg font-semibold tracking-tight text-white sm:text-xl">
-                    {prefersReducedMotion ? 500 : trustedCount}+
-                  </span>
+            {/* Animated 500+ Trusted Customers 3D Box */}
+            <Tilt3D maxTilt={6} scaleOnHover={1.02} glare className="mt-6 max-w-md">
+              <motion.div
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.58, ease: LUXURY_EASE }}
+                className="grid grid-cols-3 divide-x divide-white/15 border border-gold/35 bg-white/[0.05] p-3.5 shadow-xl backdrop-blur-md transition-colors duration-300 hover:border-gold/70"
+              >
+                <div className="pr-3">
+                  <div className="flex items-center gap-1.5 text-gold">
+                    <Users className="h-3.5 w-3.5" />
+                    <span className="font-display text-lg font-semibold tracking-tight text-white sm:text-xl">
+                      {prefersReducedMotion ? 500 : trustedCount}+
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[9px] font-medium tracking-[0.14em] text-white/70 uppercase">
+                    Trusted Customers
+                  </p>
                 </div>
-                <p className="mt-0.5 text-[9px] font-medium tracking-[0.14em] text-white/70 uppercase">
-                  Trusted Customers
-                </p>
-              </div>
 
-              <div className="px-3">
-                <div className="flex items-center gap-1 text-gold">
-                  <Star className="h-3.5 w-3.5 fill-gold" />
-                  <span className="font-display text-lg font-semibold tracking-tight text-white sm:text-xl">
-                    4.9
-                  </span>
+                <div className="px-3">
+                  <div className="flex items-center gap-1 text-gold">
+                    <Star className="h-3.5 w-3.5 fill-gold" />
+                    <span className="font-display text-lg font-semibold tracking-tight text-white sm:text-xl">
+                      4.9
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[9px] font-medium tracking-[0.14em] text-white/70 uppercase">
+                    Client Rating
+                  </p>
                 </div>
-                <p className="mt-0.5 text-[9px] font-medium tracking-[0.14em] text-white/70 uppercase">
-                  Client Rating
-                </p>
-              </div>
 
-              <div className="pl-3">
-                <div className="flex items-center gap-1.5 text-gold">
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  <span className="font-display text-lg font-semibold tracking-tight text-white sm:text-xl">
-                    100%
-                  </span>
+                <div className="pl-3">
+                  <div className="flex items-center gap-1.5 text-gold">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    <span className="font-display text-lg font-semibold tracking-tight text-white sm:text-xl">
+                      100%
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[9px] font-medium tracking-[0.14em] text-white/70 uppercase">
+                    Verified Craft
+                  </p>
                 </div>
-                <p className="mt-0.5 text-[9px] font-medium tracking-[0.14em] text-white/70 uppercase">
-                  Verified Craft
-                </p>
-              </div>
-            </motion.div>
+              </motion.div>
+            </Tilt3D>
           </div>
 
-          {/* RIGHT SIDE: Compact Framed Editorial Image */}
+          {/* RIGHT SIDE: Compact 3D Floating Editorial Image Stage */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.85, delay: 0.2, ease: CINEMATIC_EASE }}
             className="lg:col-span-6"
           >
-            <div className="group relative mx-auto max-w-xl overflow-hidden border border-gold/30 bg-obsidian shadow-2xl">
-              <div className="aspect-[16/11] max-h-[390px] w-full overflow-hidden">
-                <picture className="block h-full w-full">
-                  <source media="(max-width: 767px)" srcSet={mobileImg} />
-                  <EditorialImage
-                    src={desktopImg}
-                    alt={altText}
-                    className="h-full w-full object-cover object-[center_20%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                </picture>
-              </div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/60 via-transparent to-transparent" />
-              <div className="pointer-events-none absolute inset-3 border border-white/15 transition-colors duration-500 group-hover:border-gold/50" />
+            <Tilt3D maxTilt={11} scaleOnHover={1.03} glare float className="mx-auto max-w-xl">
+              <div className="group relative overflow-hidden border border-gold/40 bg-obsidian shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)]">
+                <div className="aspect-[16/11] max-h-[390px] w-full overflow-hidden">
+                  <picture className="block h-full w-full">
+                    <source media="(max-width: 767px)" srcSet={mobileImg} />
+                    <EditorialImage
+                      src={desktopImg}
+                      alt={altText}
+                      className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                    />
+                  </picture>
+                </div>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/65 via-transparent to-transparent" />
+                <div className="pointer-events-none absolute inset-3 border border-white/15 transition-colors duration-500 group-hover:border-gold/60" />
 
-              {/* Subtle floating corner badge */}
-              <div className="absolute right-5 bottom-5 flex items-center gap-2 border border-gold/40 bg-obsidian/80 px-3 py-1.5 backdrop-blur-md">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold" />
-                <span className="text-[9px] font-medium tracking-[0.2em] text-white uppercase">
-                  New Year Edit · 2026
-                </span>
+                {/* 3D Elevated Floating Corner Badge */}
+                <div
+                  style={{ transform: 'translateZ(32px)' }}
+                  className="absolute right-5 bottom-5 z-30 flex items-center gap-2 border border-gold/50 bg-obsidian/85 px-3.5 py-1.5 shadow-lg backdrop-blur-md"
+                >
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold" />
+                  <span className="text-[9px] font-medium tracking-[0.2em] text-white uppercase">
+                    New Year 3D · 2026
+                  </span>
+                </div>
               </div>
-            </div>
+            </Tilt3D>
           </motion.div>
         </div>
       </div>

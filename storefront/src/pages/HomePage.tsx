@@ -11,6 +11,7 @@ import {
   StaggerGrid,
   StaggerItem,
 } from '../components/motion/MotionPrimitives';
+import { Tilt3D } from '../components/motion/Tilt3D';
 import { ProductCard } from '../components/product/ProductCard';
 import { SeoHead } from '../components/seo/SeoHead';
 import { EditorialImage } from '../components/ui/EditorialImage';
@@ -171,59 +172,69 @@ export default function HomePage() {
 
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:gap-10">
           <ImageClipReveal>
-            <Link
-              to="/men"
-              className="group relative block aspect-[4/5] overflow-hidden bg-alabaster"
-            >
-              <EditorialImage
-                src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85"
-                alt="ACONFLEX Men's Collection"
-                className="h-full w-full object-cover object-[center_20%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/15 to-transparent" />
-              <div className="pointer-events-none absolute inset-4 border border-white/15 transition-colors duration-500 group-hover:border-gold/50" />
-              <div className="absolute inset-x-8 bottom-8 flex items-end justify-between text-white">
-                <div>
-                  <p className="text-[10px] tracking-[0.26em] text-gold uppercase">
-                    Tailoring · Outerwear · Shirting
-                  </p>
-                  <h3 className="mt-1.5 font-display text-3xl font-light tracking-[0.06em] uppercase sm:text-4xl">
-                    Men
-                  </h3>
+            <Tilt3D maxTilt={7} scaleOnHover={1.015} glare>
+              <Link
+                to="/men"
+                className="group relative block aspect-[4/5] overflow-hidden border border-gold/25 bg-alabaster shadow-2xl"
+              >
+                <EditorialImage
+                  src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85"
+                  alt="ACONFLEX Men's Collection"
+                  className="h-full w-full object-cover object-[center_20%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/15 to-transparent" />
+                <div className="pointer-events-none absolute inset-4 border border-white/15 transition-colors duration-500 group-hover:border-gold/50" />
+                <div
+                  style={{ transform: 'translateZ(28px)' }}
+                  className="absolute inset-x-8 bottom-8 z-30 flex items-end justify-between text-white"
+                >
+                  <div>
+                    <p className="text-[10px] tracking-[0.26em] text-gold uppercase">
+                      Tailoring · Outerwear · Shirting
+                    </p>
+                    <h3 className="mt-1.5 font-display text-3xl font-light tracking-[0.06em] uppercase sm:text-4xl">
+                      Men
+                    </h3>
+                  </div>
+                  <span className="inline-flex items-center gap-2 border border-gold/40 bg-obsidian/80 px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] text-white uppercase backdrop-blur-sm transition-colors duration-300 group-hover:bg-gold group-hover:text-obsidian">
+                    Explore <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
                 </div>
-                <span className="inline-flex items-center gap-2 border border-gold/40 bg-obsidian/80 px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] text-white uppercase backdrop-blur-sm transition-colors duration-300 group-hover:bg-gold group-hover:text-obsidian">
-                  Explore <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                </span>
-              </div>
-            </Link>
+              </Link>
+            </Tilt3D>
           </ImageClipReveal>
 
           <ImageClipReveal delay={0.1}>
-            <Link
-              to="/women"
-              className="group relative block aspect-[4/5] overflow-hidden bg-alabaster"
-            >
-              <EditorialImage
-                src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85"
-                alt="ACONFLEX Women's Collection"
-                className="h-full w-full object-cover object-[center_20%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/15 to-transparent" />
-              <div className="pointer-events-none absolute inset-4 border border-white/15 transition-colors duration-500 group-hover:border-gold/50" />
-              <div className="absolute inset-x-8 bottom-8 flex items-end justify-between text-white">
-                <div>
-                  <p className="text-[10px] tracking-[0.26em] text-gold uppercase">
-                    Dresses · Coats · Silk
-                  </p>
-                  <h3 className="mt-1.5 font-display text-3xl font-light tracking-[0.06em] uppercase sm:text-4xl">
-                    Women
-                  </h3>
+            <Tilt3D maxTilt={7} scaleOnHover={1.015} glare>
+              <Link
+                to="/women"
+                className="group relative block aspect-[4/5] overflow-hidden border border-gold/25 bg-alabaster shadow-2xl"
+              >
+                <EditorialImage
+                  src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=85"
+                  alt="ACONFLEX Women's Collection"
+                  className="h-full w-full object-cover object-[center_20%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/15 to-transparent" />
+                <div className="pointer-events-none absolute inset-4 border border-white/15 transition-colors duration-500 group-hover:border-gold/50" />
+                <div
+                  style={{ transform: 'translateZ(28px)' }}
+                  className="absolute inset-x-8 bottom-8 z-30 flex items-end justify-between text-white"
+                >
+                  <div>
+                    <p className="text-[10px] tracking-[0.26em] text-gold uppercase">
+                      Dresses · Coats · Silk
+                    </p>
+                    <h3 className="mt-1.5 font-display text-3xl font-light tracking-[0.06em] uppercase sm:text-4xl">
+                      Women
+                    </h3>
+                  </div>
+                  <span className="inline-flex items-center gap-2 border border-gold/40 bg-obsidian/80 px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] text-white uppercase backdrop-blur-sm transition-colors duration-300 group-hover:bg-gold group-hover:text-obsidian">
+                    Explore <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
                 </div>
-                <span className="inline-flex items-center gap-2 border border-gold/40 bg-obsidian/80 px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] text-white uppercase backdrop-blur-sm transition-colors duration-300 group-hover:bg-gold group-hover:text-obsidian">
-                  Explore <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                </span>
-              </div>
-            </Link>
+              </Link>
+            </Tilt3D>
           </ImageClipReveal>
         </div>
       </RevealSection>
@@ -392,24 +403,26 @@ export default function HomePage() {
           <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-3">
             {CLIENT_REVIEWS.map((rev) => (
               <StaggerItem key={rev.id}>
-                <div className="flex h-full flex-col justify-between border border-stone bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gold/55 hover:shadow-[0_14px_32px_-12px_rgba(197,164,93,0.28)]">
-                  <div>
-                    <div className="flex items-center gap-1 text-gold">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star key={i} className="h-3.5 w-3.5 fill-gold" />
-                      ))}
+                <Tilt3D maxTilt={6} scaleOnHover={1.02} glare className="h-full">
+                  <div className="flex h-full flex-col justify-between border border-stone bg-white p-7 shadow-xl transition-colors duration-300 hover:border-gold/55">
+                    <div>
+                      <div className="flex items-center gap-1 text-gold">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star key={i} className="h-3.5 w-3.5 fill-gold" />
+                        ))}
+                      </div>
+                      <p className="mt-5 font-[family-name:var(--font-editorial)] text-lg leading-relaxed italic text-obsidian">
+                        “{rev.quote}”
+                      </p>
                     </div>
-                    <p className="mt-5 font-[family-name:var(--font-editorial)] text-lg leading-relaxed italic text-obsidian">
-                      “{rev.quote}”
-                    </p>
+                    <div className="mt-6 border-t border-stone pt-4">
+                      <p className="text-xs font-semibold tracking-wide text-obsidian">{rev.name}</p>
+                      <p className="mt-0.5 text-[10px] tracking-[0.14em] text-espresso uppercase">
+                        {rev.city} · {rev.item}
+                      </p>
+                    </div>
                   </div>
-                  <div className="mt-6 border-t border-stone pt-4">
-                    <p className="text-xs font-semibold tracking-wide text-obsidian">{rev.name}</p>
-                    <p className="mt-0.5 text-[10px] tracking-[0.14em] text-espresso uppercase">
-                      {rev.city} · {rev.item}
-                    </p>
-                  </div>
-                </div>
+                </Tilt3D>
               </StaggerItem>
             ))}
           </StaggerGrid>

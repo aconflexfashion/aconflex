@@ -63,6 +63,28 @@ export function SpaceBackground() {
         }}
       />
 
+      {/* Subtle 3D cosmic perspective horizon grid */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[45vh] opacity-25"
+        style={{
+          perspective: '700px',
+          overflow: 'hidden',
+        }}
+      >
+        <div
+          className="h-full w-full"
+          style={{
+            transform: 'rotateX(72deg) scale(1.6)',
+            transformOrigin: 'center bottom',
+            backgroundImage:
+              'linear-gradient(to right, rgba(197, 164, 93, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(197, 164, 93, 0.14) 1px, transparent 1px)',
+            backgroundSize: '64px 64px',
+            maskImage: 'linear-gradient(to top, rgba(0,0,0,0.85), transparent 85%)',
+            WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,0.85), transparent 85%)',
+          }}
+        />
+      </div>
+
       {/* Twinkling starfield */}
       {stars.map((star) => (
         <span

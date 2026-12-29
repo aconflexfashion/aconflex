@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { LUXURY_EASE, PageTransition } from '../components/motion/MotionPrimitives';
+import { Tilt3D } from '../components/motion/Tilt3D';
 import { ProductCard } from '../components/product/ProductCard';
 import { SeoHead } from '../components/seo/SeoHead';
 import { EditorialImage } from '../components/ui/EditorialImage';
@@ -230,35 +231,38 @@ export default function ProductDetailPage() {
       </nav>
 
       <div className="grid gap-10 lg:grid-cols-12">
-        {/* Image Gallery */}
+        {/* Image Gallery (3D Interactive Stage) */}
         <div className="lg:col-span-7">
-          <div className="relative aspect-[3/4] overflow-hidden bg-alabaster">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={selectedImageIdx}
-                initial={{ opacity: 0.4 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0.4 }}
-                transition={{ duration: 0.25, ease: LUXURY_EASE }}
-                className="h-full w-full"
+          <Tilt3D maxTilt={6} scaleOnHover={1.01} glare>
+            <div className="relative aspect-[3/4] overflow-hidden border border-gold/25 bg-alabaster shadow-2xl">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={selectedImageIdx}
+                  initial={{ opacity: 0.4 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0.4 }}
+                  transition={{ duration: 0.25, ease: LUXURY_EASE }}
+                  className="h-full w-full"
+                >
+                  <EditorialImage
+                    src={product.images[selectedImageIdx]}
+                    alt={product.name}
+                    priority
+                    className="h-full w-full object-cover"
+                  />
+                </motion.div>
+              </AnimatePresence>
+              <button
+                type="button"
+                onClick={() => setZoomOpen(true)}
+                aria-label="Zoom image"
+                style={{ transform: 'translateZ(26px)' }}
+                className="absolute right-4 bottom-4 z-30 flex h-9 w-9 items-center justify-center !bg-white !text-[#101D35] shadow-md transition-colors hover:!bg-gold hover:!text-[#090A0D]"
               >
-                <EditorialImage
-                  src={product.images[selectedImageIdx]}
-                  alt={product.name}
-                  priority
-                  className="h-full w-full object-cover"
-                />
-              </motion.div>
-            </AnimatePresence>
-            <button
-              type="button"
-              onClick={() => setZoomOpen(true)}
-              aria-label="Zoom image"
-              className="absolute right-4 bottom-4 flex h-9 w-9 items-center justify-center bg-white/90 text-obsidian transition-colors hover:bg-white"
-            >
-              <ZoomIn className="h-4 w-4" />
-            </button>
-          </div>
+                <ZoomIn className="h-4 w-4" />
+              </button>
+            </div>
+          </Tilt3D>
 
           {product.images.length > 1 && (
             <div className="mt-4 grid grid-cols-4 gap-3">
