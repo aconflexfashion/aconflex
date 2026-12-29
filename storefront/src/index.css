@@ -44,6 +44,121 @@
   .animate-marquee {
     animation: none;
   }
+  .space-star,
+  .shooting-star {
+    animation: none !important;
+  }
+}
+
+@keyframes space-twinkle {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.25);
+  }
+}
+
+.space-star {
+  animation: space-twinkle 3.6s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes space-shooting-star {
+  0% {
+    transform: rotate(-35deg) translateX(0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  42% {
+    transform: rotate(-35deg) translateX(-780px);
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(-35deg) translateX(-780px);
+    opacity: 0;
+  }
+}
+
+.shooting-star {
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.95), rgba(197, 164, 93, 0.65), transparent);
+  border-radius: 9999px;
+  filter: drop-shadow(0 0 6px rgba(197, 164, 93, 0.85));
+  opacity: 0;
+  animation: space-shooting-star 4.5s ease-in infinite;
+  will-change: transform, opacity;
+}
+
+.shooting-star::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  transform: translateY(-50%);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.9), 0 0 16px 4px rgba(197, 164, 93, 0.7);
+}
+
+/* Cosmic Space Storefront Surface Overrides */
+.space-storefront .text-obsidian {
+  color: #F5F3EE;
+}
+
+.space-storefront .text-espresso {
+  color: #A8B3C7;
+}
+
+.space-storefront .text-navy {
+  color: #D7B872;
+}
+
+.space-storefront .border-navy {
+  border-color: #C5A45D;
+}
+
+.space-storefront .border-stone {
+  border-color: rgba(197, 164, 93, 0.22);
+}
+
+.space-storefront .bg-white {
+  background-color: rgba(10, 16, 34, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.space-storefront .bg-alabaster {
+  background-color: rgba(15, 24, 48, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.space-storefront .bg-navy {
+  background-color: rgba(16, 29, 53, 0.76);
+}
+
+.space-storefront .hover\:text-obsidian:hover {
+  color: #C5A45D;
+}
+
+.space-storefront .hover\:border-obsidian:hover {
+  border-color: #C5A45D;
+}
+
+.space-storefront input,
+.space-storefront select,
+.space-storefront textarea {
+  background-color: rgba(8, 13, 28, 0.85);
+  color: #F5F3EE;
+  border-color: rgba(197, 164, 93, 0.3);
 }
 
 @layer base {

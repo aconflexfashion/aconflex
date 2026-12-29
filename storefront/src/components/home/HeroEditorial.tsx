@@ -54,11 +54,11 @@ export function HeroEditorial({ cmsSlide }: HeroEditorialProps) {
   return (
     <section
       aria-label="ACONFLEX Campaign Hero"
-      className="relative overflow-hidden bg-gradient-to-br from-obsidian via-navy-dark to-navy pt-24 pb-12 text-white sm:pt-28 sm:pb-14 lg:pt-30 lg:pb-16"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-transparent pt-24 pb-12 text-white sm:pt-28 sm:pb-16"
     >
-      {/* Subtle ambient gold glow */}
-      <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
-      <div className="pointer-events-none absolute right-0 bottom-0 h-64 w-64 rounded-full bg-gold/5 blur-3xl" />
+      {/* Subtle ambient cosmic glow */}
+      <div className="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-gold/10 blur-3xl" />
+      <div className="pointer-events-none absolute right-0 bottom-0 h-72 w-72 rounded-full bg-navy/30 blur-3xl" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">

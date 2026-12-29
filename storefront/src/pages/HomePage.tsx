@@ -135,7 +135,7 @@ export default function HomePage() {
       <HeroEditorial cmsSlide={heroSlide} />
 
       {/* 2. Luxury Brand Ticker */}
-      <div className="overflow-hidden border-y border-gold/25 bg-navy py-3 text-white">
+      <div className="overflow-hidden border-y border-gold/25 bg-navy/60 py-3 text-white backdrop-blur-sm">
         <div className="animate-marquee items-center">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex shrink-0 items-center">
@@ -191,7 +191,7 @@ export default function HomePage() {
                     Men
                   </h3>
                 </div>
-                <span className="inline-flex items-center gap-2 bg-white px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] text-obsidian uppercase transition-colors duration-300 group-hover:bg-gold">
+                <span className="inline-flex items-center gap-2 border border-gold/40 bg-obsidian/80 px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] text-white uppercase backdrop-blur-sm transition-colors duration-300 group-hover:bg-gold group-hover:text-obsidian">
                   Explore <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
               </div>
@@ -219,7 +219,7 @@ export default function HomePage() {
                     Women
                   </h3>
                 </div>
-                <span className="inline-flex items-center gap-2 bg-white px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] text-obsidian uppercase transition-colors duration-300 group-hover:bg-gold">
+                <span className="inline-flex items-center gap-2 border border-gold/40 bg-obsidian/80 px-5 py-2.5 text-[10px] font-semibold tracking-[0.2em] text-white uppercase backdrop-blur-sm transition-colors duration-300 group-hover:bg-gold group-hover:text-obsidian">
                   Explore <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                 </span>
               </div>
@@ -230,7 +230,7 @@ export default function HomePage() {
 
       {/* 4. Best Sellers (with Luxury Stickers) */}
       {bestSellerItems.length > 0 && (
-        <RevealSection className="border-t border-stone bg-alabaster py-16 md:py-24">
+        <RevealSection className="border-t border-stone bg-transparent py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-4 border-b border-stone pb-5 sm:flex-row sm:items-end">
               <div>
@@ -344,7 +344,7 @@ export default function HomePage() {
 
       {/* 6. Trending Now (with Luxury Stickers) */}
       {trendingItems.length > 0 && (
-        <RevealSection className="bg-white py-16 md:py-24">
+        <RevealSection className="border-t border-stone bg-transparent py-16 md:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col justify-between gap-4 border-b border-stone pb-5 sm:flex-row sm:items-end">
               <div>
@@ -375,7 +375,7 @@ export default function HomePage() {
       )}
 
       {/* 7. Client Reviews / Testimonials */}
-      <RevealSection className="border-t border-stone bg-alabaster py-16 md:py-24">
+      <RevealSection className="border-t border-stone bg-transparent py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 border-b border-stone pb-5 sm:flex-row sm:items-end">
             <div>
@@ -418,7 +418,7 @@ export default function HomePage() {
       </RevealSection>
 
       {/* 8. Newsletter */}
-      <RevealSection className="border-t border-stone bg-white py-16 md:py-20">
+      <RevealSection className="border-t border-stone bg-transparent py-16 md:py-20">
         <div className="mx-auto max-w-lg px-4 text-center">
           <p className="text-[11px] font-medium tracking-[0.24em] text-gold uppercase">
             Private Dispatch

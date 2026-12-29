@@ -8,6 +8,7 @@ import { LUXURY_EASE } from '../components/motion/MotionPrimitives';
 import { SearchOverlay } from '../components/search/SearchOverlay';
 import { CookieConsentBanner } from '../components/ui/CookieConsentBanner';
 import { EditorialImage } from '../components/ui/EditorialImage';
+import { SpaceBackground } from '../components/ui/SpaceBackground';
 import { WhatsAppButton } from '../components/ui/WhatsAppButton';
 import { siteConfig } from '../config/site';
 import { useCart } from '../context/CartContext';
@@ -209,7 +210,8 @@ export function StorefrontLayout() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-obsidian">
+    <div className="relative flex min-h-screen flex-col bg-[#04060D] text-white">
+      <SpaceBackground />
       <div
         className={`${isHeroHeaderPage ? 'fixed inset-x-0 top-0' : 'sticky top-0'} z-40 transition-transform duration-300 ${
           headerVisible ? 'translate-y-0' : '-translate-y-full'
@@ -468,11 +470,11 @@ export function StorefrontLayout() {
         )}
       </AnimatePresence>
 
-      <main className="flex-1">
+      <main className="space-storefront relative z-10 flex-1">
         <Outlet />
       </main>
 
-      <footer className="border-t border-stone bg-alabaster text-obsidian">
+      <footer className="space-storefront relative z-10 border-t border-stone bg-[#060A16]/80 text-obsidian backdrop-blur-md">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-16 sm:grid-cols-2 md:grid-cols-4 lg:px-8">
           <div>
             <img
