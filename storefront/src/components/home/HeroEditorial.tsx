@@ -1,6 +1,6 @@
-import { ArrowRight, Sparkles } from 'lucide-react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { useRef } from 'react';
+import { ArrowRight, ShieldCheck, Sparkles, Star, Users } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CINEMATIC_EASE, LUXURY_EASE, SplitTextReveal } from '../motion/MotionPrimitives';
 import { EditorialImage } from '../ui/EditorialImage';
@@ -11,29 +11,38 @@ interface HeroEditorialProps {
 }
 
 const DEFAULT_HERO = {
-  eyebrow: 'NEW YEAR LAUNCH · 2026 COLLECTION',
+  eyebrow: 'NEW YEAR LAUNCH · 2026 EDITION',
   headline: 'ELEVATE YOUR STYLE.',
   description:
-    'Contemporary silhouettes crafted in full-canvas virgin wool, double-faced cashmere, and mulberry silk.',
+    'Contemporary silhouettes tailored in virgin wool, double-faced cashmere, and mulberry silk.',
   desktopImage:
-    'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2000&q=90',
+    'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=85',
   mobileImage:
-    'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1080&h=1350&q=90',
+    'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=900&h=750&q=85',
   alt: 'ACONFLEX New Year 2026 Midnight Luxury fashion editorial campaign',
 };
 
+function useCountUp(target: number, durationMs = 1300) {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    let start: number | null = null;
+    let rafId = 0;
+    const step = (ts: number) => {
+      if (start === null) start = ts;
+      const progress = Math.min((ts - start) / durationMs, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.round(eased * target));
+      if (progress < 1) rafId = window.requestAnimationFrame(step);
+    };
+    rafId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [target, durationMs]);
+  return count;
+}
+
 export function HeroEditorial({ cmsSlide }: HeroEditorialProps) {
   const prefersReducedMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
-
-  const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
-  const contentY = useTransform(scrollYProgress, [0, 0.75], [0, 28]);
+  const trustedCount = useCountUp(prefersReducedMotion ? 500 : 500, 1400);
 
   const eyebrow = cmsSlide?.eyebrow?.trim() || DEFAULT_HERO.eyebrow;
   const headline = cmsSlide?.headline?.trim() || DEFAULT_HERO.headline;
@@ -44,133 +53,156 @@ export function HeroEditorial({ cmsSlide }: HeroEditorialProps) {
 
   return (
     <section
-      ref={sectionRef}
       aria-label="ACONFLEX Campaign Hero"
-      className="relative h-[70svh] min-h-[480px] max-h-[640px] w-full overflow-hidden bg-obsidian text-white lg:h-[76vh] lg:max-h-[680px]"
+      className="relative overflow-hidden bg-gradient-to-br from-obsidian via-navy-dark to-navy pt-24 pb-12 text-white sm:pt-28 sm:pb-14 lg:pt-30 lg:pb-16"
     >
-      {/* Compact editorial campaign visual with subtle scroll parallax & smooth settle */}
-      <motion.div
-        style={prefersReducedMotion ? undefined : { y: imageY }}
-        initial={prefersReducedMotion ? { scale: 1 } : { scale: 1.08 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: prefersReducedMotion ? 0 : 1.7, ease: CINEMATIC_EASE }}
-        className="absolute inset-0 will-change-transform"
-      >
-        <picture className="block h-full w-full">
-          <source media="(max-width: 767px)" srcSet={mobileImg} />
-          <EditorialImage
-            src={desktopImg}
-            alt={altText}
-            className="h-full w-full object-cover object-[center_22%]"
-          />
-        </picture>
-      </motion.div>
+      {/* Subtle ambient gold glow */}
+      <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
+      <div className="pointer-events-none absolute right-0 bottom-0 h-64 w-64 rounded-full bg-gold/5 blur-3xl" />
 
-      {/* Layered Midnight Navy & Obsidian editorial scrims */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/90 via-navy/35 to-obsidian/40" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-obsidian/75 via-obsidian/25 to-transparent" />
-
-      {/* Animated architectural border frame (Desktop) */}
-      <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.985 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.9, delay: 0.25, ease: LUXURY_EASE }}
-        className="pointer-events-none absolute inset-x-6 top-20 bottom-5 hidden border border-white/12 lg:block"
-      />
-
-      {/* Editorial Foreground */}
-      <motion.div
-        style={prefersReducedMotion ? undefined : { opacity: contentOpacity, y: contentY }}
-        className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-10 sm:px-8 sm:pb-12 lg:px-12 lg:pb-14"
-      >
-        <div className="grid items-end gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          {/* LEFT SIDE: Compact Editorial Copy, Hover Buttons & Animated 500+ Trusted Customers Box */}
+          <div className="lg:col-span-6">
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: LUXURY_EASE }}
-              className="inline-flex items-center gap-2.5 border border-gold/40 bg-obsidian/45 px-3.5 py-1.5 backdrop-blur-sm"
+              transition={{ duration: 0.5, ease: LUXURY_EASE }}
+              className="inline-flex items-center gap-2 border border-gold/40 bg-white/5 px-3 py-1.5 backdrop-blur-sm"
             >
               <Sparkles className="h-3 w-3 text-gold" />
-              <p className="text-[10px] font-medium tracking-[0.26em] text-gold uppercase">
+              <p className="text-[10px] font-medium tracking-[0.24em] text-gold uppercase">
                 {eyebrow}
               </p>
             </motion.div>
 
-            <h1 className="mt-4 font-display text-3xl leading-[1.02] font-light tracking-[0.03em] text-white uppercase sm:text-5xl lg:text-6xl">
-              {prefersReducedMotion ? headline : <SplitTextReveal text={headline} delay={0.16} />}
+            <h1 className="mt-4 font-display text-3xl leading-[1.03] font-light tracking-[0.03em] text-white uppercase sm:text-4xl lg:text-5xl">
+              {prefersReducedMotion ? headline : <SplitTextReveal text={headline} delay={0.12} />}
             </h1>
 
             <motion.div
               initial={prefersReducedMotion ? false : { scaleX: 0 }}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 0.75, delay: 0.35, ease: CINEMATIC_EASE }}
+              transition={{ duration: 0.7, delay: 0.28, ease: CINEMATIC_EASE }}
               style={{ transformOrigin: 'left' }}
-              className="mt-4 h-[1px] w-20 bg-gold"
+              className="mt-3.5 h-[1px] w-16 bg-gold"
             />
 
             <motion.p
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.4, ease: LUXURY_EASE }}
-              className="mt-3.5 max-w-lg text-xs leading-relaxed text-white/85 sm:text-sm"
+              transition={{ duration: 0.6, delay: 0.34, ease: LUXURY_EASE }}
+              className="mt-3.5 max-w-md text-xs leading-relaxed text-white/80 sm:text-sm"
             >
               {description}
             </motion.p>
 
+            {/* Buttons with rich luxury hover effects */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.52, ease: LUXURY_EASE }}
+              transition={{ duration: 0.6, delay: 0.44, ease: LUXURY_EASE }}
               className="mt-6 flex flex-wrap items-center gap-3"
             >
               <Link
                 to="/collections"
-                className="group inline-flex items-center gap-3 bg-gold px-6 py-3 text-[11px] font-semibold tracking-[0.2em] text-obsidian uppercase transition-all duration-300 hover:-translate-y-0.5 hover:bg-white"
+                className="group inline-flex items-center gap-2.5 bg-gold px-6 py-3 text-[11px] font-semibold tracking-[0.18em] text-obsidian uppercase transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_12px_28px_-8px_rgba(197,164,93,0.5)] active:translate-y-0"
               >
                 <span>Explore Collection</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/men"
-                className="glass-control-dark inline-flex items-center gap-2 px-5 py-3 text-[11px] font-medium tracking-[0.18em] text-white uppercase transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:text-gold"
+                className="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-5 py-3 text-[11px] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-gold hover:bg-gold/15 hover:text-gold active:translate-y-0"
               >
                 Shop Men
               </Link>
               <Link
                 to="/women"
-                className="glass-control-dark inline-flex items-center gap-2 px-5 py-3 text-[11px] font-medium tracking-[0.18em] text-white uppercase transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:text-gold"
+                className="inline-flex items-center gap-2 border border-white/25 bg-white/5 px-5 py-3 text-[11px] font-medium tracking-[0.18em] text-white uppercase backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-gold hover:bg-gold/15 hover:text-gold active:translate-y-0"
               >
                 Shop Women
               </Link>
             </motion.div>
+
+            {/* Animated 500+ Trusted Customers Box */}
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.58, ease: LUXURY_EASE }}
+              whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+              className="mt-6 grid max-w-md grid-cols-3 divide-x divide-white/15 border border-gold/30 bg-white/[0.04] p-3.5 backdrop-blur-md transition-colors duration-300 hover:border-gold/60"
+            >
+              <div className="pr-3">
+                <div className="flex items-center gap-1.5 text-gold">
+                  <Users className="h-3.5 w-3.5" />
+                  <span className="font-display text-lg font-semibold tracking-tight text-white sm:text-xl">
+                    {prefersReducedMotion ? 500 : trustedCount}+
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[9px] font-medium tracking-[0.14em] text-white/70 uppercase">
+                  Trusted Customers
+                </p>
+              </div>
+
+              <div className="px-3">
+                <div className="flex items-center gap-1 text-gold">
+                  <Star className="h-3.5 w-3.5 fill-gold" />
+                  <span className="font-display text-lg font-semibold tracking-tight text-white sm:text-xl">
+                    4.9
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[9px] font-medium tracking-[0.14em] text-white/70 uppercase">
+                  Client Rating
+                </p>
+              </div>
+
+              <div className="pl-3">
+                <div className="flex items-center gap-1.5 text-gold">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  <span className="font-display text-lg font-semibold tracking-tight text-white sm:text-xl">
+                    100%
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[9px] font-medium tracking-[0.14em] text-white/70 uppercase">
+                  Verified Craft
+                </p>
+              </div>
+            </motion.div>
           </div>
 
-          {/* Right-side Atelier Tag & Scroll Cue (Desktop) */}
+          {/* RIGHT SIDE: Compact Framed Editorial Image */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.65, ease: LUXURY_EASE }}
-            className="hidden flex-col items-end justify-end text-right lg:col-span-4 lg:flex"
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.85, delay: 0.2, ease: CINEMATIC_EASE }}
+            className="lg:col-span-6"
           >
-            <p className="font-[family-name:var(--font-editorial)] text-lg italic tracking-wide text-white/85">
-              “New Fashion. A New World.”
-            </p>
-            <div className="mt-5 flex items-center gap-3">
-              <span className="text-[10px] tracking-[0.24em] text-gold uppercase">
-                Scroll
-              </span>
-              <span className="relative h-7 w-[1px] overflow-hidden bg-white/25">
-                <motion.span
-                  animate={prefersReducedMotion ? undefined : { y: ['-100%', '100%'] }}
-                  transition={{ duration: 1.7, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute inset-x-0 top-0 h-1/2 bg-gold"
-                />
-              </span>
+            <div className="group relative mx-auto max-w-xl overflow-hidden border border-gold/30 bg-obsidian shadow-2xl">
+              <div className="aspect-[16/11] max-h-[390px] w-full overflow-hidden">
+                <picture className="block h-full w-full">
+                  <source media="(max-width: 767px)" srcSet={mobileImg} />
+                  <EditorialImage
+                    src={desktopImg}
+                    alt={altText}
+                    className="h-full w-full object-cover object-[center_20%] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                </picture>
+              </div>
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/60 via-transparent to-transparent" />
+              <div className="pointer-events-none absolute inset-3 border border-white/15 transition-colors duration-500 group-hover:border-gold/50" />
+
+              {/* Subtle floating corner badge */}
+              <div className="absolute right-5 bottom-5 flex items-center gap-2 border border-gold/40 bg-obsidian/80 px-3 py-1.5 backdrop-blur-md">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold" />
+                <span className="text-[9px] font-medium tracking-[0.2em] text-white uppercase">
+                  New Year Edit · 2026
+                </span>
+              </div>
             </div>
           </motion.div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
